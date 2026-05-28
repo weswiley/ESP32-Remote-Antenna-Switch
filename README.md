@@ -191,18 +191,151 @@ Recommended settings:
 | PSRAM            | Disabled                |
 
 ---
-
 # First Upload
 
-The first firmware upload must be done over USB.
+Before uploading the firmware to the ESP32 for the first time, you must edit the Wi-Fi credentials in the sketch.
 
-After that, OTA updates can be used.
+Locate these lines near the top of the code:
 
-Some ESP32 boards may require:
+```cpp
+const char* ssid = "ENTER SSID HERE";
+const char* password = "ENTER PASSWORD HERE";
+```
 
-* Hold IO0
-* Tap EN
-* Release IO0 after flashing begins
+Replace them with your actual Wi-Fi network name and password:
+
+```cpp
+const char* ssid = "MyWiFi";
+const char* password = "MyPassword";
+```
+
+The ESP32 currently supports:
+
+```text
+2.4GHz Wi-Fi networks only
+```
+
+Do not use a 5GHz-only SSID.
+
+---
+
+## Required Arduino Libraries
+
+Install these libraries before compiling:
+
+* ESPAsyncWebServer
+* AsyncTCP
+
+Recommended repositories:
+
+* https://github.com/ESP32Async/ESPAsyncWebServer
+* https://github.com/ESP32Async/AsyncTCP
+
+---
+
+## Recommended Arduino IDE Settings
+
+| Setting          | Value                   |
+| ---------------- | ----------------------- |
+| Board            | ESP32 Dev Module        |
+| Upload Speed     | 115200                  |
+| Flash Mode       | DIO                     |
+| Flash Size       | 4MB                     |
+| Partition Scheme | Default 4MB with spiffs |
+| PSRAM            | Disabled                |
+
+---
+
+## USB Upload Procedure
+
+1. Connect the ESP32 to your computer using a USB data cable.
+
+2. Select the correct COM port in Arduino IDE:
+
+```text
+Tools → Port
+```
+
+3. Click:
+
+```text
+Sketch → Upload
+```
+
+4. Some ESP32 boards may require manually entering bootloader mode.
+
+If upload fails with:
+
+```text
+Failed to connect to ESP32
+```
+
+then:
+
+* Hold the `IO0` button
+* Tap the `EN` button once
+* Continue holding `IO0`
+* Release `IO0` when flashing begins
+
+---
+
+## Verify Boot
+
+After upload completes, open:
+
+```text
+Tools → Serial Monitor
+```
+
+Set baud rate to:
+
+```text
+115200
+```
+
+You should see:
+
+```text
+WiFi connected.
+IP: 192.168.x.x
+HTTP server started.
+```
+
+---
+
+## Accessing the Web Interface
+
+Open a browser and navigate to:
+
+```text
+http://<esp-ip>
+```
+
+Example:
+
+```text
+http://192.168.1.50
+```
+
+---
+
+## OTA Updates After First Upload
+
+Once the initial USB upload succeeds, future firmware updates can be done entirely from the browser.
+
+Navigate to:
+
+```text
+http://<esp-ip>/update
+```
+
+Then upload the exported:
+
+```text
+.ino.bin
+```
+
+file from Arduino IDE.
 
 ---
 
