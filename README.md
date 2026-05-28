@@ -6,6 +6,26 @@ Designed for amateur radio stations where you want remote antenna switching with
 
 ---
 
+# Credit / Original Project
+
+This project is based on and inspired by the excellent original ESP32 Antenna Switch project by TechMindsYT:
+
+https://github.com/TechMindsYT/ESP32-Antenna-Switch
+
+This repository expands on the original project with additional features including:
+
+* OTA firmware updates
+* Static IP configuration
+* Improved web interface
+* WebSocket synchronization enhancements
+* Touchscreen controller support
+* UI refinements
+* Application versioning
+
+Huge thanks to TechMindsYT for creating the original foundation for this project.
+
+---
+
 # Project Overview
 
 This project started with a simple goal:
@@ -42,7 +62,7 @@ The result is a flexible, network-based antenna control system that can be opera
 * ESP32 touchscreen controller support
 * Modern dark-mode UI
 * Browser-based administration
-* Home Assistant integration capable
+* Home Assistant integration capability
 
 ---
 
@@ -52,7 +72,7 @@ The result is a flexible, network-based antenna control system that can be opera
 
 * ESP32 Dev Board
 * 4-channel relay module
-* Antenna switch hardware
+* RF antenna switch hardware
 * Weatherproof enclosure
 * SO-239 or N connectors
 
@@ -60,6 +80,7 @@ The result is a flexible, network-based antenna control system that can be opera
 
 * ESP32-2432S028 CYD
 * 2.8" touchscreen display
+* Wi-Fi connectivity
 * WebSocket remote control interface
 
 ---
@@ -76,26 +97,6 @@ The web interface provides:
 * OTA firmware upload page
 * Network configuration page
 * Persistent antenna naming
-
----
-
-# OTA Firmware Updates
-
-After the initial USB upload, future firmware updates can be uploaded directly from the browser.
-
-Navigate to:
-
-```text
-http://<esp-ip>/update
-```
-
-Upload the exported:
-
-```text
-.ino.bin
-```
-
-file from Arduino IDE.
 
 ---
 
@@ -165,7 +166,7 @@ Active LOW
 
 # Required Arduino Libraries
 
-Install:
+Install these libraries before compiling:
 
 * ESPAsyncWebServer
 * AsyncTCP
@@ -177,9 +178,7 @@ Recommended repositories:
 
 ---
 
-# Arduino IDE Settings
-
-Recommended settings:
+# Recommended Arduino IDE Settings
 
 | Setting          | Value                   |
 | ---------------- | ----------------------- |
@@ -191,6 +190,7 @@ Recommended settings:
 | PSRAM            | Disabled                |
 
 ---
+
 # First Upload
 
 Before uploading the firmware to the ESP32 for the first time, you must edit the Wi-Fi credentials in the sketch.
@@ -209,7 +209,7 @@ const char* ssid = "MyWiFi";
 const char* password = "MyPassword";
 ```
 
-The ESP32 currently supports:
+The ESP32 supports:
 
 ```text
 2.4GHz Wi-Fi networks only
@@ -219,34 +219,7 @@ Do not use a 5GHz-only SSID.
 
 ---
 
-## Required Arduino Libraries
-
-Install these libraries before compiling:
-
-* ESPAsyncWebServer
-* AsyncTCP
-
-Recommended repositories:
-
-* https://github.com/ESP32Async/ESPAsyncWebServer
-* https://github.com/ESP32Async/AsyncTCP
-
----
-
-## Recommended Arduino IDE Settings
-
-| Setting          | Value                   |
-| ---------------- | ----------------------- |
-| Board            | ESP32 Dev Module        |
-| Upload Speed     | 115200                  |
-| Flash Mode       | DIO                     |
-| Flash Size       | 4MB                     |
-| Partition Scheme | Default 4MB with spiffs |
-| PSRAM            | Disabled                |
-
----
-
-## USB Upload Procedure
+# USB Upload Procedure
 
 1. Connect the ESP32 to your computer using a USB data cable.
 
@@ -279,7 +252,7 @@ then:
 
 ---
 
-## Verify Boot
+# Verify Boot
 
 After upload completes, open:
 
@@ -293,7 +266,7 @@ Set baud rate to:
 115200
 ```
 
-You should see:
+You should see something similar to:
 
 ```text
 WiFi connected.
@@ -303,7 +276,7 @@ HTTP server started.
 
 ---
 
-## Accessing the Web Interface
+# Accessing the Web Interface
 
 Open a browser and navigate to:
 
@@ -319,9 +292,9 @@ http://192.168.1.50
 
 ---
 
-## OTA Updates After First Upload
+# OTA Firmware Updates
 
-Once the initial USB upload succeeds, future firmware updates can be done entirely from the browser.
+Once the initial USB upload succeeds, future firmware updates can be performed directly from the browser.
 
 Navigate to:
 
@@ -329,13 +302,26 @@ Navigate to:
 http://<esp-ip>/update
 ```
 
-Then upload the exported:
+In Arduino IDE, use:
+
+```text
+Sketch → Export Compiled Binary
+```
+
+Then upload the generated:
 
 ```text
 .ino.bin
 ```
 
-file from Arduino IDE.
+file using the OTA update page.
+
+Do not upload:
+
+```text
+.bootloader.bin
+.partitions.bin
+```
 
 ---
 
